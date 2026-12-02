@@ -3,13 +3,12 @@ import { api } from "@/convex/_generated/api";
 import { Id } from "@/convex/_generated/dataModel";
 import { redirect } from "next/navigation";
 
-const client = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
-
 export async function GET(
   request: Request,
   { params }: { params: { id: string } }
 ) {
   try {
+    const client = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
     const sponsorId = params.id as Id<"sponsors">;
     const url = await client.mutation(api.sponsors.recordClick, {
       sponsorId,
